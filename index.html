@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiara's Super Magical Birthday World! 🎈✨</title>
+    <!-- Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #a1c4fd 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        /* Floating Interactive Balloons */
+        .balloon {
+            position: fixed;
+            bottom: -100px;
+            font-size: 3rem;
+            cursor: pointer;
+            user-select: none;
+            animation: floatUp 6s linear infinite;
+            z-index: 5;
+            filter: drop-shadow(0 5px 5px rgba(0,0,0,0.1));
+            transition: transform 0.1s;
+        }
+
+        .balloon:active {
+            transform: scale(1.4);
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(20deg); opacity: 0.9; }
+        }
+
+        /* Main Card Container */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 35px;
+            padding: 25px 18px;
+            max-width: 460px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(255, 105, 180, 0.4);
+            z-index: 10;
+            border: 5px solid #ff80ab;
+            position: relative;
+        }
+
+        .badge {
+            background: #ff4081;
+            color: white;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 10px rgba(255, 64, 129, 0.3);
+        }
+
+        h1 {
+            color: #ff3366;
+            font-size: 2.1rem;
+            margin-bottom: 8px;
+            text-shadow: 1px 1px 0px #fff;
+        }
+
+        p.subtitle {
+            color: #555;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        /* Candle Interactive Cake Box */
+        .cake-area {
+            background: #fff0f5;
+            border: 3px dashed #ff4081;
+            border-radius: 25px;
+            padding: 15px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .cake-area:active { transform: scale(0.98); }
+        .cake-icon { font-size: 4rem; display: block; }
+
+        /* 6 Grid Buttons */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .choice-btn {
+            background: #ffffff;
+            border: 3px solid #ff4081;
+            border-radius: 22px;
+            padding: 12px 8px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: #ff3366;
+            cursor: pointer;
+            box-shadow: 0 6px 12px rgba(255, 64, 129, 0.15);
+            transition: transform 0.15s ease, background 0.2s;
+        }
+
+        .choice-btn:active {
+            transform: scale(0.92);
+            background: #ffe6ed;
+        }
+
+        .choice-icon {
+            font-size: 2.2rem;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* Surprise Modal Overlay */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.65);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 30px;
+            text-align: center;
+            max-width: 340px;
+            width: 100%;
+            border: 4px solid #ff4081;
+            animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.4); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-icon { font-size: 5rem; margin-bottom: 10px; }
+        .modal-title { color: #ff3366; font-size: 1.5rem; margin-bottom: 10px; }
+        .modal-text { color: #444; font-size: 1.05rem; line-height: 1.5; margin-bottom: 18px; }
+
+        .close-btn {
+            background: linear-gradient(45deg, #ff4081, #ff79b0);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 64, 129, 0.4);
+        }
+
+        audio { margin-top: 10px; width: 100%; height: 35px; }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Interactive Balloons (Tap to Pop!) -->
+    <div class="balloon" style="left: 8%; animation-delay: 0s;" onclick="popBalloon(this)">🎈</div>
+    <div class="balloon" style="left: 28%; animation-delay: 2s;" onclick="popBalloon(this)">🎁</div>
+    <div class="balloon" style="left: 50%; animation-delay: 1s;" onclick="popBalloon(this)">🎂</div>
+    <div class="balloon" style="left: 72%; animation-delay: 3s;" onclick="popBalloon(this)">🦄</div>
+    <div class="balloon" style="left: 88%; animation-delay: 1.5s;" onclick="popBalloon(this)">⭐</div>
+
+    <!-- Main Card Container -->
+    <div class="card">
+        <span class="badge">👑 Princess Kiara's World</span>
+        <h1>Happy Birthday! 🎉</h1>
+        <p class="subtitle">Tap the cake or any option below for surprises! 👇✨</p>
+
+        <!-- Tap Candle Box -->
+        <div class="cake-area" onclick="blowCandle()">
+            <span class="cake-icon" id="cakeEmoji">🎂🔥</span>
+            <strong style="color: #ff3366; font-size: 1.1rem;">Tap to Blow the Candle! 🕯️</strong>
+        </div>
+
+        <!-- 6 Interactive Surprise Choices -->
+        <div class="options-grid">
+            <button class="choice-btn" onclick="openSurprise(1)">
+                <span class="choice-icon">🎁</span>
+                Open Gift
+            </button>
+
+            <button class="choice-btn" onclick="openSurprise(2)">
+                <span class="choice-icon">🦄</span>
+                Unicorn
+            </button>
+
+            <button class="choice-btn" onclick="openSurprise(3)">
+                <span class="choice-icon">👑</span>
+                Crown
+            </button>
+
+            <button class="choice-btn" onclick="openSurprise(4)">
+                <span class="choice-icon">🍦</span>
+                Ice Cream
+            </button>
+
+            <button class="choice-btn" onclick="openSurprise(5)">
+                <span class="choice-icon">🧸</span>
+                Teddy Hug
+            </button>
+
+            <button class="choice-btn" onclick="openSurprise(6)">
+                <span class="choice-icon">🎆</span>
+                Fireworks
+            </button>
+        </div>
+
+        <p style="font-size: 0.85rem; color: #888; margin-top: 5px;">🎵 Birthday Song Below</p>
+        <audio controls loop>
+            <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=sweet-love-111674.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- Surprise Popup Modal -->
+    <div class="modal" id="surpriseModal">
+        <div class="modal-content">
+            <div class="modal-icon" id="mIcon">🎁</div>
+            <h2 class="modal-title" id="mTitle">Surprise!</h2>
+            <p class="modal-text" id="mText">Happy Birthday Kiara!</p>
+            <button class="close-btn" onclick="closeModal()">Yay! 🎉</button>
+        </div>
+    </div>
+
+    <script>
+        let candleBlown = false;
+
+        // Blow Candle Interactive Function
+        function blowCandle() {
+            const cake = document.getElementById('cakeEmoji');
+            if(!candleBlown) {
+                cake.innerText = "🎂💨✨";
+                candleBlown = true;
+                triggerConfetti();
+                showCustomModal("🎂 Wish Granted!", "You blew out the candle! May all your wishes come true, Princess Kiara! ✨💖", "🥳🎂🎉");
+            } else {
+                cake.innerText = "🎂🔥";
+                candleBlown = false;
+            }
+        }
+
+        // Pop Balloon Minigame
+        function popBalloon(element) {
+            confetti({
+                particleCount: 40,
+                spread: 60,
+                origin: { x: element.getBoundingClientRect().left / window.innerWidth, y: element.getBoundingClientRect().top / window.innerHeight }
+            });
+            element.style.transform = "scale(0)";
+            setTimeout(() => {
+                element.style.transform = "scale(1)";
+            }, 3000);
+        }
+
+        // 6 Options Logic
+        function openSurprise(option) {
+            triggerConfetti();
+
+            if (option === 1) {
+                showCustomModal("Giant Gift Box! 🎁", "You opened the surprise box and found a giant fluffy teddy bear & toy set! Happy Birthday Kiara! 🧸💖", "🧸🎁✨");
+            } else if (option === 2) {
+                showCustomModal("Unicorn Magic! 🦄", "A magical rainbow unicorn flew in to shower fairy dust on Princess Kiara! 🌈✨", "🦄🌈🌟");
+            } else if (option === 3) {
+                showCustomModal("Princess Crown! 👑", "Put on your shining birthday crown! You are officially the Queen of Today! 👸💕", "👑💖✨");
+            } else if (option === 4) {
+                showCustomModal("Ice Cream Sundae! 🍦", "Yummy triple-scoop strawberry chocolate ice cream just for you! 🍧🍒", "🍦🍧🎂");
+            } else if (option === 5) {
+                showCustomModal("Big Warm Hug! 🤗", "Sending you 1,000 warm birthday hugs filled with love & joy! 💕", "🤗🧸💖");
+            } else if (option === 6) {
+                triggerFireworkConfetti();
+                showCustomModal("Birthday Fireworks! 🎆", "BOOM! Sparkly magic fireworks celebrating Kiara turning 4 today! 🥳", "🎆🎉✨");
+            }
+        }
+
+        function triggerConfetti() {
+            confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+        }
+
+        function triggerFireworkConfetti() {
+            confetti({ particleCount: 200, spread: 100, origin: { y: 0.5 } });
+        }
+
+        function showCustomModal(title, text, icon) {
+            document.getElementById('mTitle').innerText = title;
+            document.getElementById('mText').innerText = text;
+            document.getElementById('mIcon').innerText = icon;
+            document.getElementById('surpriseModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('surpriseModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
